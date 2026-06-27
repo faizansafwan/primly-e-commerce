@@ -8,8 +8,13 @@ class Product {
   final String imageUrl;
   final String category;
   final bool isFeatured;
-  final List<String> sizes;
-  final List<String> colors;
+  
+  final List<Map<String, dynamic>> sizes; 
+  final List<Map<String, dynamic>> colors; 
+  
+  
+  bool get hasSizes => sizes.isNotEmpty;
+  bool get hasColors => colors.isNotEmpty;
 
   Product({
     required this.id,
@@ -21,13 +26,13 @@ class Product {
     required this.imageUrl,
     required this.category,
     this.isFeatured = false,
-    this.sizes = const ['S', 'M', 'L', 'XL'],
-    this.colors = const ['#1A5333', '#D2B48C', '#000000', '#FFFFFF'],
+    this.sizes = const [],
+    this.colors = const [],
   });
 
   String get formattedPrice => '\$${price.toStringAsFixed(2)}';
 
-  // Mock data factory
+  // Mock data factory with variable options
   static List<Product> mockProducts() {
     return [
       Product(
@@ -40,6 +45,12 @@ class Product {
         imageUrl: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400',
         category: 'Watches',
         isFeatured: true,
+        sizes: [
+          {'label': 'S (6.5")'},
+          {'label': 'M (7.0")'},
+          {'label': 'L (7.5")'},
+        ],
+        colors: [], 
       ),
       Product(
         id: '2',
@@ -51,6 +62,16 @@ class Product {
         imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
         category: 'Bags',
         isFeatured: true,
+        sizes: [
+          {'label': 'Small'},
+          {'label': 'Medium'},
+          {'label': 'Large'},
+        ],
+        colors: [
+          {'label': 'Black', 'hex': '#000000'},
+          {'label': 'Tan', 'hex': '#D2B48C'},
+          {'label': 'Red', 'hex': '#CC0000'},
+        ],
       ),
       Product(
         id: '3',
@@ -61,6 +82,12 @@ class Product {
         reviewCount: 210,
         imageUrl: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400',
         category: 'Accessories',
+        sizes: [],
+        colors: [
+          {'label': 'Gold', 'hex': '#D2B48C'},
+          {'label': 'Black', 'hex': '#000000'},
+          {'label': 'Tortoise', 'hex': '#8B5A2B'},
+        ],
       ),
       Product(
         id: '4',
@@ -72,6 +99,8 @@ class Product {
         imageUrl: 'https://images.unsplash.com/photo-1599643478518-17488fbbcd75?w=400',
         category: 'Jewelry',
         isFeatured: true,
+        sizes: [], 
+        colors: [], 
       ),
       Product(
         id: '5',
@@ -82,6 +111,15 @@ class Product {
         reviewCount: 340,
         imageUrl: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400',
         category: 'Accessories',
+        
+        sizes: [
+          {'label': 'Slim'},
+          {'label': 'Classic'},
+        ],
+        colors: [
+          {'label': 'Black', 'hex': '#000000'},
+          {'label': 'Brown', 'hex': '#8B4513'},
+        ],
       ),
       Product(
         id: '6',
@@ -92,6 +130,8 @@ class Product {
         reviewCount: 178,
         imageUrl: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400',
         category: 'Fragrance',
+        sizes: [], 
+        colors: [], 
       ),
       Product(
         id: '7',
@@ -102,6 +142,12 @@ class Product {
         reviewCount: 92,
         imageUrl: 'https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=400',
         category: 'Accessories',
+        sizes: [],
+        colors: [
+          {'label': 'Red', 'hex': '#CC0000'},
+          {'label': 'Blue', 'hex': '#0000CC'},
+          {'label': 'Gold', 'hex': '#D2B48C'},
+        ],
       ),
       Product(
         id: '8',
@@ -113,6 +159,13 @@ class Product {
         imageUrl: 'https://images.unsplash.com/photo-1605100804763-247f67b2550a?w=400',
         category: 'Jewelry',
         isFeatured: true,
+        sizes: [
+          {'label': '6'},
+          {'label': '7'},
+          {'label': '8'},
+          {'label': '9'},
+        ],
+        colors: [], 
       ),
     ];
   }

@@ -11,6 +11,7 @@ class ProductDetailsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final homeState = ref.watch(homeProvider);
     final homeNotifier = ref.read(homeProvider.notifier);
 
     return Scaffold(
@@ -20,7 +21,10 @@ class ProductDetailsScreen extends ConsumerWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.brandGreen),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            homeNotifier.resetProductSelection();
+            Navigator.pop(context);
+          },
         ),
         title: Text(
           product.name,
@@ -155,39 +159,170 @@ class ProductDetailsScreen extends ConsumerWidget {
                       color: AppColors.brandGreen.withValues(alpha: 0.7),
                     ),
                   ),
+                  
+                  // 
+                  if (product.hasSizes) ...[
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Available Sizes',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.brandGreen,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: product.sizes.map((sizeMap) {
+                        final String sizeLabel = sizeMap['label'];
+                        final bool isSelected = homeState.selectedSize == sizeLabel;
+                        return GestureDetector(
+                          onTap: () => homeNotifier.selectSize(sizeLabel),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            decoration: BoxDecoration(
+                              // 
+                              color: isSelected ? AppColors.brandGreenLight : Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              // border: Border.all(
+                              //   color: isSelected 
+                              //       ? AppColors.brandGreen 
+                              //       : AppColors.brandGreen.withValues(alpha: 0.2),
+                              // ),
+                            ),
+                            child: Text(
+                              sizeLabel,
+                              style: TextStyle(
+                                
+                                color: isSelected ? AppColors.brandGreen : AppColors.brandGreen,
+                                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+
+                  
+                  if (product.hasColors) ...[
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Available Colors',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.brandGreen,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 12,
+                      children: product.colors.map((colorMap) {
+                        final String colorLabel = colorMap['label'];
+                        final String colorHex = colorMap['hex'];
+                        final bool isSelected = homeState.selectedColor == colorLabel;
+                        
+                        final Color colorValue = Color(
+                          int.parse(colorHex.substring(1), radix: 16) + 0xFF000000
+                        );
+
+                        return GestureDetector(
+                          onTap: () => homeNotifier.selectColor(colorLabel),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            decoration: BoxDecoration(
+                                                            color: isSelected ? AppColors.brandGreenLight : Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              // border: Border.all(
+                              //   color: isSelected 
+                              //       ? AppColors.brandGreen 
+                              //       : AppColors.brandGreen.withValues(alpha: 0.2),
+                              // ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                    color: colorValue,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Colors.grey.withValues(alpha: 0.3),
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  colorLabel,
+                                  style: TextStyle(
+                                    color: isSelected ? AppColors.brandGreen : AppColors.brandGreen,
+                                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+
                   const SizedBox(height: 24),
 
-                  // Sizes
-                  const Text(
-                    'Available Sizes',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.brandGreen,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: product.sizes.map((size) {
-                      return Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  // Quantity Selector
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Quantity',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.brandGreen,
+                        ),
+                      ),
+                      Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppColors.brandGreen.withValues(alpha: 0.1),
+                            color: AppColors.brandGreen.withValues(alpha: 0.2),
                           ),
                         ),
-                        child: Text(
-                          size,
-                          style: const TextStyle(
-                            color: AppColors.brandGreen,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        child: Row(
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.remove_rounded, color: AppColors.brandGreen),
+                              onPressed: homeNotifier.decrementQuantity,
+                              splashRadius: 20,
+                            ),
+                            SizedBox(
+                              width: 40,
+                              child: Center(
+                                child: Text(
+                                  '${homeState.quantity}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.brandGreen,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.add_rounded, color: AppColors.brandGreen),
+                              onPressed: homeNotifier.incrementQuantity,
+                              splashRadius: 20,
+                            ),
+                          ],
                         ),
-                      );
-                    }).toList(),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 32),
@@ -199,12 +334,19 @@ class ProductDetailsScreen extends ConsumerWidget {
                     child: ElevatedButton(
                       onPressed: () {
                         homeNotifier.addToCart();
+                        
+                        String selection = '';
+                        if (product.hasSizes) selection += ' (${homeState.selectedSize})';
+                        if (product.hasColors) selection += ' (${homeState.selectedColor})';
+                        
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('${product.name} added to cart!'),
+                            content: Text(
+                              '${homeState.quantity} x ${product.name}$selection added to cart!'
+                            ),
                             backgroundColor: AppColors.brandGreen,
                             behavior: SnackBarBehavior.floating,
-                            width: 300,
+                            width: 350,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
