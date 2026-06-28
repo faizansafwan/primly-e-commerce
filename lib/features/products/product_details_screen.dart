@@ -4,15 +4,30 @@ import '../../../theme/app_colors.dart';
 import '../home/home_provider.dart';
 import './models/product_model.dart';
 
-class ProductDetailsScreen extends ConsumerWidget {
+class ProductDetailsScreen extends ConsumerStatefulWidget {
   final Product product;
 
   const ProductDetailsScreen({super.key, required this.product});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+}
+
+class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(homeProvider.notifier).initializeProductSelections(widget.product);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final homeState = ref.watch(homeProvider);
     final homeNotifier = ref.read(homeProvider.notifier);
+    final product = widget.product;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundOffWhite,
@@ -23,7 +38,7 @@ class ProductDetailsScreen extends ConsumerWidget {
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.brandGreen),
           onPressed: () {
             homeNotifier.resetProductSelection();
-            Navigator.pop(context);
+            Navigator.of(context).pop();
           },
         ),
         title: Text(
@@ -159,8 +174,8 @@ class ProductDetailsScreen extends ConsumerWidget {
                       color: AppColors.brandGreen.withValues(alpha: 0.7),
                     ),
                   ),
-                  
-                  // 
+
+                  // SIZES
                   if (product.hasSizes) ...[
                     const SizedBox(height: 24),
                     const Text(
@@ -182,19 +197,12 @@ class ProductDetailsScreen extends ConsumerWidget {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
-                              // 
                               color: isSelected ? AppColors.brandGreenLight : Colors.white,
                               borderRadius: BorderRadius.circular(12),
-                              // border: Border.all(
-                              //   color: isSelected 
-                              //       ? AppColors.brandGreen 
-                              //       : AppColors.brandGreen.withValues(alpha: 0.2),
-                              // ),
                             ),
                             child: Text(
                               sizeLabel,
                               style: TextStyle(
-                                
                                 color: isSelected ? AppColors.brandGreen : AppColors.brandGreen,
                                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                               ),
@@ -205,7 +213,7 @@ class ProductDetailsScreen extends ConsumerWidget {
                     ),
                   ],
 
-                  
+                  // COLORS
                   if (product.hasColors) ...[
                     const SizedBox(height: 24),
                     const Text(
@@ -223,7 +231,7 @@ class ProductDetailsScreen extends ConsumerWidget {
                         final String colorLabel = colorMap['label'];
                         final String colorHex = colorMap['hex'];
                         final bool isSelected = homeState.selectedColor == colorLabel;
-                        
+
                         final Color colorValue = Color(
                           int.parse(colorHex.substring(1), radix: 16) + 0xFF000000
                         );
@@ -233,13 +241,8 @@ class ProductDetailsScreen extends ConsumerWidget {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
-                                                            color: isSelected ? AppColors.brandGreenLight : Colors.white,
+                              color: isSelected ? AppColors.brandGreenLight : Colors.white,
                               borderRadius: BorderRadius.circular(12),
-                              // border: Border.all(
-                              //   color: isSelected 
-                              //       ? AppColors.brandGreen 
-                              //       : AppColors.brandGreen.withValues(alpha: 0.2),
-                              // ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -333,12 +336,17 @@ class ProductDetailsScreen extends ConsumerWidget {
                     height: 60,
                     child: ElevatedButton(
                       onPressed: () {
-                        homeNotifier.addToCart();
-                        
+                        homeNotifier.addToCart(
+                          product,
+                          homeState.selectedSize,
+                          homeState.selectedColor,
+                          homeState.quantity
+                        );
+
                         String selection = '';
                         if (product.hasSizes) selection += ' (${homeState.selectedSize})';
                         if (product.hasColors) selection += ' (${homeState.selectedColor})';
-                        
+
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
