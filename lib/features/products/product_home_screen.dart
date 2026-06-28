@@ -14,35 +14,15 @@ class ProductHomeTab extends ConsumerWidget {
     final state = ref.watch(productProvider);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 110),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
-          const Text(
-            'Discover',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              color: AppColors.brandGreen,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Curated just for you',
-            style: TextStyle(
-              fontSize: 16,
-              color: AppColors.brandGreen.withValues(alpha: 0.6),
-              fontWeight: FontWeight.w300,
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // Search & Filter
+          // Search Bar
           const ProductSearchBar(),
           const SizedBox(height: 20),
 
-          // Product Grid with Responsive Height
+          // Product Grid
           Expanded(
             child: state.filteredProducts.isEmpty
                 ? Center(
@@ -76,17 +56,31 @@ class ProductHomeTab extends ConsumerWidget {
                   )
                 : LayoutBuilder(
                     builder: (context, constraints) {
-                      // ✅ Mobile (< 600px width) = 0.75, Desktop = 0.85
-                      final double aspectRatio = constraints.maxWidth < 600 ? 0.75 : 0.85;
                       
+                      int columns = constraints.maxWidth < 600 ? 2 : 3;
+                      
+                      double spacing = 16.0;
+                      double totalSpacing = spacing * (columns - 1);
+                      double availableWidth = constraints.maxWidth - totalSpacing;
+                      double cardWidth = availableWidth / columns;
+
+                      double cardHeight = 340; 
+
+                      double calculatedAspectRatio = cardWidth / cardHeight;
+
+                      if (calculatedAspectRatio < 0.5) {
+                        calculatedAspectRatio = 0.5;
+                      }
+
                       return GridView.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: aspectRatio,
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
+                          crossAxisCount: columns,
+                          childAspectRatio: calculatedAspectRatio, 
+                          crossAxisSpacing: spacing,
+                          mainAxisSpacing: spacing,
                         ),
                         itemCount: state.filteredProducts.length,
+                        
                         itemBuilder: (context, index) {
                           final product = state.filteredProducts[index];
                           return ProductCard(
@@ -94,8 +88,28 @@ class ProductHomeTab extends ConsumerWidget {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (context) => ProductDetailsScreen(product: product),
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation, secondaryAnimation) {
+                                    return ProductDetailsScreen(product: product);
+                                  },
+                                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                                    const begin = 0.85; // Slightly scaled down at start
+                                    const end = 1.0;
+                                    const curve = Curves.easeInOutQuart;
+
+                                    var tween = Tween<double>(begin: begin, end: end).chain(
+                                      CurveTween(curve: curve),
+                                    );
+
+                                    return FadeTransition(
+                                      opacity: animation,
+                                      child: ScaleTransition(
+                                        scale: animation.drive(tween),
+                                        child: child,
+                                      ),
+                                    );
+                                  },
+                                  transitionDuration: const Duration(milliseconds: 350),
                                 ),
                               );
                             },
