@@ -120,21 +120,21 @@ class HomeTab extends ConsumerWidget {
                           color: AppColors.brandGreen,
                         ),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.add_shopping_cart_outlined, size: 20),
-                        color: AppColors.brandGold,
-                        onPressed: () {
-                          notifier.addToCart();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Item added to cart!'),
-                              backgroundColor: AppColors.brandGreen,
-                              behavior: SnackBarBehavior.floating,
-                              width: 200,
-                            ),
-                          );
-                        },
-                      ),
+                      // IconButton(
+                      //   icon: const Icon(Icons.add_shopping_cart_outlined, size: 20),
+                      //   color: AppColors.brandGold,
+                      //   onPressed: () {
+                      //     notifier.addToCart();
+                      //     ScaffoldMessenger.of(context).showSnackBar(
+                      //       const SnackBar(
+                      //         content: Text('Item added to cart!'),
+                      //         backgroundColor: AppColors.brandGreen,
+                      //         behavior: SnackBarBehavior.floating,
+                      //         width: 200,
+                      //       ),
+                      //     );
+                      //   },
+                      // ),
                     ],
                   ),
                 ],
