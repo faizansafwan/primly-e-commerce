@@ -41,7 +41,7 @@ class ProductCard extends ConsumerWidget {
                 ClipRRect(
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                   child: SizedBox(
-                    height: 180, // 160 was too short, 180 fills better
+                    height: 160,
                     width: double.infinity,
                     child: Image.network(
                       product.imageUrl,
@@ -134,35 +134,27 @@ class ProductCard extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                // ✅ FIX: Use spaceBetween to push items to top and bottom
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.start, 
                 children: [
-                  // Top Section: Name & Category
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        product.name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.brandGreen,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        product.category,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.brandGreen.withValues(alpha: 0.4),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    product.name,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.brandGreen,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  
-                  // Bottom Section: Price & Button
+                  const SizedBox(height: 4),
+                  Text(
+                    product.category,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.brandGreen.withValues(alpha: 0.4),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -178,7 +170,10 @@ class ProductCard extends ConsumerWidget {
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: () {
-                            homeNotifier.addToCart();
+                            final defaultSize = product.hasSizes ? product.sizes.first['label'] : '';
+                            final defaultColor = product.hasColors ? product.colors.first['label'] : '';
+                            
+                            homeNotifier.addToCart(product, defaultSize, defaultColor, 1);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text('${product.name} added to cart!'),
