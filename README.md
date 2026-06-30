@@ -25,6 +25,19 @@
 
 ---
 
+## AI Assistance Disclosure
+
+This project was developed with the assistance of AI tools to accelerate development, improve code structure, and ensure best practices.
+
+**Tools used and Purpose** 
+
+- **DeepSeek** -  Used for generating core UI components, Riverpod state management setup, responsive grid layouts, and debugging complex layout errors. 
+- **ChatGPT** - Assisted in structuring the project architecture, designing the custom bottom navigation bar. 
+
+ **Note:** :- All AI-generated code was manually reviewed, tested, and refactored to ensure correctness, performance, and adherence to the project's coding standards.
+
+---
+
 ## Installation & Setup
 
 1. **Clone the repository**
