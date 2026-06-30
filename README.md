@@ -1,17 +1,46 @@
-# f_ecom
+# Primly - Modern E-Commerce Flutter App
 
-A new Flutter project.
+**Primly** is a modern e-commerce mobile application built with **Flutter** and **Riverpod** for state management. It demonstrates professional architecture, clean UI, and a fully functional shopping experience using mock data.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Splash Screen** with branded animation and auto-navigation to Login.
+- **Mock Login Screen** with realistic validation.
+- **Product Listing** featuring a responsive grid with search, category filters, and dynamic sizing.
+- **Product Details** with selectable sizes, colors, quantity selector, and "Add to Cart".
+- **Shopping Cart** with quantity adjustments, removal, and real-time subtotal calculation.
+- **Order History** with expandable multi-item orders and status badges.
+- **Floating Bottom Navigation** with intuitive tab switching animations.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tech Stack
+
+- **Language:** Dart (Flutter 3.44.0)
+- **State Management:** Riverpod
+- **Architecture:** Feature-based folder structure
+- **UI Framework:** Material 3
+
+---
+
+## Installation & Setup
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/faizansafwan/primly-e-commerce.git
+   cd primly-e-commerce
+   ```
+2. **Install dependencies**
+
+    ```bash
+    flutter pub get
+    ```
+
+3. **Run the app**
+
+    ```bash
+    flutter run
+    ```
