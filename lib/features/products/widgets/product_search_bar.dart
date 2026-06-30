@@ -80,7 +80,7 @@ class _ProductSearchBarState extends ConsumerState<ProductSearchBar> {
         ),
         const SizedBox(height: 12),
 
-        // Animated Search Input Field
+        // Search Input Field
         AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeInOut,

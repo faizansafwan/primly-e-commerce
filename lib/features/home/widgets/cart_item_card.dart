@@ -67,7 +67,7 @@ class CartItemCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
 
-                  // Variations (Size / Color)
+                  // Variations - Size / Color
                   Wrap(
                     spacing: 8,
                     children: [
@@ -110,8 +110,7 @@ class CartItemCard extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // ✅ PROFESSIONAL UI: Show calculation for multiple items
-                      // e.g., "$230 x 2" instead of just "$460"
+                      //  Show calculation for multiple items
                       RichText(
                         text: TextSpan(
                           children: [
@@ -147,7 +146,7 @@ class CartItemCard extends ConsumerWidget {
                       
                       Row(
                         children: [
-                          // Quantity Controls (Minus)
+                          // Quantity Controls (-)
                           _buildQuantityButton(
                             icon: Icons.remove_rounded,
                             onTap: () {
@@ -168,7 +167,7 @@ class CartItemCard extends ConsumerWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          // Quantity Controls (Plus)
+                          // Quantity Controls (+)
                           _buildQuantityButton(
                             icon: Icons.add_rounded,
                             onTap: () {

@@ -175,7 +175,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     ),
                   ),
 
-                  // SIZES
+                  // Sizes
                   if (product.hasSizes) ...[
                     const SizedBox(height: 24),
                     const Text(
@@ -213,7 +213,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     ),
                   ],
 
-                  // COLORS
+                  // Colors
                   if (product.hasColors) ...[
                     const SizedBox(height: 24),
                     const Text(

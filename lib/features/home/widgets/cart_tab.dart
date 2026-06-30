@@ -167,7 +167,7 @@ class CartTab extends ConsumerWidget {
                         height: 56,
                         child: ElevatedButton(
                           onPressed: () {
-                            // ✅ Show Confirmation Dialog before placing order
+                            // Show Confirmation Dialog before placing order
                             _showCheckoutConfirmation(context, notifier);
                           },
                           style: ElevatedButton.styleFrom(

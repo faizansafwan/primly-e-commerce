@@ -64,14 +64,14 @@ class LoginProvider extends StateNotifier<LoginState> {
 
     state = state.copyWith(isLoading: true, errorMessage: null);
 
-    // ✅ Simulate a 3-second network request
+    // delay for 3 seconds
     await Future.delayed(const Duration(seconds: 3));
 
-    // Mock authentication (Any credentials work for this assessment)
+    // Mock authentication
     if (state.email.isNotEmpty && state.password.isNotEmpty) {
       state = state.copyWith(isLoading: false);
       
-      // ✅ Trigger navigation to Home
+      // Trigger navigation to Home
       if (_onLoginSuccess != null) {
         _onLoginSuccess();
       }

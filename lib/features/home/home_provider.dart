@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../products/models/product_model.dart';
 
-// 1. Define a CartItem model
+// Define a CartItem model
 class CartItem {
   final Product product;
   final String selectedSize;
@@ -90,7 +90,6 @@ class HomeState {
 class HomeProvider extends StateNotifier<HomeState> {
   HomeProvider() : super(const HomeState());
 
-
   void changeTab(HomeTab tab) {
     if (state.currentTab != tab) {
       state = state.copyWith(currentTab: tab);
@@ -157,7 +156,6 @@ class HomeProvider extends StateNotifier<HomeState> {
     state = state.copyWith(cartItems: updatedCart);
   }
 
-  
   void updateCartItemQuantity(CartItem item, int newQuantity) {
     final index = state.cartItems.indexOf(item);
     if (index != -1) {
@@ -193,7 +191,7 @@ class HomeProvider extends StateNotifier<HomeState> {
     void placeOrder() {
     if (state.cartItems.isEmpty) return;
 
-    // Create ONE OrderItem containing all items currently in the cart
+    // Create 1 OrderItem containing all items currently in the cart
     final newOrder = OrderItem(
       id: '#ORD-${DateTime.now().year}-${(DateTime.now().millisecondsSinceEpoch % 10000).toString().padLeft(4, '0')}',
       date: '${DateTime.now().day}/${DateTime.now().month}/${DateTime.now().year}',

@@ -96,7 +96,7 @@ class _OrderCardState extends ConsumerState<OrderCard> {
             ),
             const SizedBox(height: 12),
 
-            // Summary Row: Total Items & Total Price
+            // Total Items & Total Price
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -118,6 +118,7 @@ class _OrderCardState extends ConsumerState<OrderCard> {
                       ),
                     ),
                     const SizedBox(width: 8),
+
                     // Expand/Collapse Button
                     InkWell(
                       onTap: () {
@@ -144,7 +145,7 @@ class _OrderCardState extends ConsumerState<OrderCard> {
               ],
             ),
 
-            // ✅ Expanded Items List (Animated)
+            // Animated expanded Items List 
             AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,

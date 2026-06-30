@@ -28,7 +28,7 @@ class PrimlyBottomNavBar extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          // Tab 1: Home 
+          // Tab 1 - Home 
           _buildNavItem(
             context,
             icon: Icons.home_rounded,
@@ -39,7 +39,7 @@ class PrimlyBottomNavBar extends ConsumerWidget {
             onTap: () => notifier.changeTab(HomeTab.home),
           ),
 
-          // Tab 2: Cart 
+          // Tab 2 - Cart 
           _buildNavItem(
             context,
             icon: Icons.shopping_bag_outlined,
@@ -50,6 +50,7 @@ class PrimlyBottomNavBar extends ConsumerWidget {
             onTap: () => notifier.changeTab(HomeTab.cart),
           ),
 
+          // Tab 3 - Order 
           _buildNavItem(
             context,
             icon: Icons.receipt_long_outlined,
@@ -59,7 +60,7 @@ class PrimlyBottomNavBar extends ConsumerWidget {
             onTap: () => notifier.changeTab(HomeTab.orders),
           ),
 
-          // Tab 3: Profile
+          // Tab 4 - Profile
           _buildNavItem(
             context,
             icon: Icons.person_outline_rounded,

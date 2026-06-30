@@ -70,6 +70,7 @@ class ProductCard extends ConsumerWidget {
                     ),
                   ),
                 ),
+                
                 // Featured Badge
                 if (product.isFeatured)
                   Positioned(
@@ -91,6 +92,7 @@ class ProductCard extends ConsumerWidget {
                       ),
                     ),
                   ),
+
                 // Rating Badge
                 Positioned(
                   bottom: 12,

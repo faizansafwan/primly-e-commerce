@@ -107,7 +107,7 @@ class AnimatedLogo extends ConsumerWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(32),
             child: Image.asset(
-              'assets/images/primly_logo.png', // Replace with your actual logo asset
+              'assets/images/primly_logo.png', 
               fit: BoxFit.cover,
             ),
           ),

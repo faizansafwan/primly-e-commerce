@@ -36,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           
-          // Bottom Navigation Bar (Floating)
+          // Bottom Navigation Bar
           Positioned(
             bottom: 0,
             left: 0,
